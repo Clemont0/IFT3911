@@ -101,6 +101,7 @@
             overflow-x: auto;
         }
     </style>
+
 </head>
 
 <body>
@@ -114,13 +115,17 @@
         <h1>Rapport — DM3</h1>
 
         <p><strong>Cours :</strong> IFT3911 — Analyse et conception des logiciels</p>
+
         <p><strong>Session :</strong> Automne 2026</p>
+
         <p><strong>Enseignant :</strong> Pascal Archambault</p>
-        <p><strong>Date de remise :</strong> 14 décembre 2026</p>
+
+        <p><strong>Date de remise :</strong> 14 décembre 2026 à 23 h 59</p>
 
         <h2>Membres de l'équipe</h2>
 
         <table>
+
             <thead>
                 <tr>
                     <th>Nom</th>
@@ -131,6 +136,7 @@
             </thead>
 
             <tbody>
+
                 <tr>
                     <td>Angélique Defert</td>
                     <td>6677</td>
@@ -163,7 +169,9 @@
                     </td>
                     <td>— heures</td>
                 </tr>
+
             </tbody>
+
         </table>
 
         <p>
@@ -183,11 +191,12 @@
         <h2>1. Introduction</h2>
 
         <p>
-            Ce rapport présente l'intégration de différents patrons de conception
-            au système de réservation de voyages développé lors des devoirs
-            précédents. L'objectif est d'améliorer la qualité, la modularité,
-            la réutilisabilité et l'évolutivité du design logiciel, puis
-            d'implémenter le système en Java conformément au design retenu.
+            Ce rapport présente l'intégration de patrons de conception
+            au système de réservation de voyages développé lors des
+            devoirs précédents. L'objectif est d'améliorer la qualité,
+            la modularité, la réutilisabilité et l'évolutivité du design
+            logiciel, puis d'implémenter le système en Java conformément
+            au design retenu.
         </p>
 
     </section>
@@ -202,6 +211,7 @@
         <h2>2. Distribution des tâches</h2>
 
         <table>
+
             <thead>
                 <tr>
                     <th>Tâche</th>
@@ -311,6 +321,7 @@
                 </tr>
 
             </tbody>
+
         </table>
 
     </section>
@@ -340,14 +351,6 @@
 
         <h2>4. Design logiciel — Patrons de conception requis</h2>
 
-        <p>
-            <strong>Projet Visual Paradigm :</strong>
-            <a href="Design/SystemeReservation.vpp">
-                SystemeReservation.vpp
-            </a>
-        </p>
-
-
         <!-- ===================================================== -->
         <!-- 4.1 FABRIQUE -->
         <!-- ===================================================== -->
@@ -362,15 +365,32 @@
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter]</span>
+            <span class="placeholder">[À compléter, si applicable]</span>
         </p>
 
-        <h4>4.1.1 Diagramme de classes</h4>
+        <h4>4.1.1 Diagramme de classes logiciel</h4>
+
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Fabrique/DiagrammeDeClasseFabrique.vpp">
+                    DiagrammeDeClasseFabrique.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Fabrique/DiagrammeDeClasseFabrique.svg">
+                    DiagrammeDeClasseFabrique.svg
+                </a>
+            </li>
+        </ul>
 
         <figure>
             <img
                 src="Design/Fabrique/DiagrammeDeClasseFabrique.svg"
                 alt="Diagramme de classes — Fabrique">
+
             <figcaption>
                 Figure 1 — Diagramme de classes du patron Fabrique.
             </figcaption>
@@ -378,10 +398,27 @@
 
         <h4>4.1.2 Diagramme de séquence</h4>
 
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Fabrique/DiagrammeDeSequenceFabrique.vpp">
+                    DiagrammeDeSequenceFabrique.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Fabrique/DiagrammeDeSequenceFabrique.svg">
+                    DiagrammeDeSequenceFabrique.svg
+                </a>
+            </li>
+        </ul>
+
         <figure>
             <img
                 src="Design/Fabrique/DiagrammeDeSequenceFabrique.svg"
                 alt="Diagramme de séquence — Fabrique">
+
             <figcaption>
                 Figure 2 — Diagramme de séquence du patron Fabrique.
             </figcaption>
@@ -390,7 +427,8 @@
         <h4>4.1.3 Description et justification</h4>
 
         <p class="placeholder">
-            [Décrire le fonctionnement du patron et justifier les choix de conception.]
+            [Décrire le fonctionnement du patron, le rôle des classes
+            et justifier les choix de conception.]
         </p>
 
 
@@ -407,15 +445,32 @@
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter]</span>
+            <span class="placeholder">[À compléter, si applicable]</span>
         </p>
 
-        <h4>4.2.1 Diagramme de classes</h4>
+        <h4>4.2.1 Diagramme de classes logiciel</h4>
+
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Singleton/DiagrammeDeClasseSingleton.vpp">
+                    DiagrammeDeClasseSingleton.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Singleton/DiagrammeDeClasseSingleton.svg">
+                    DiagrammeDeClasseSingleton.svg
+                </a>
+            </li>
+        </ul>
 
         <figure>
             <img
                 src="Design/Singleton/DiagrammeDeClasseSingleton.svg"
                 alt="Diagramme de classes — Singleton">
+
             <figcaption>
                 Figure 3 — Diagramme de classes du patron Singleton.
             </figcaption>
@@ -424,7 +479,8 @@
         <h4>4.2.2 Description et justification</h4>
 
         <p class="placeholder">
-            [Décrire le fonctionnement du patron et justifier les choix de conception.]
+            [Décrire le fonctionnement du patron, le rôle des classes
+            et justifier les choix de conception.]
         </p>
 
 
@@ -442,15 +498,32 @@
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter]</span>
+            <span class="placeholder">[À compléter, si applicable]</span>
         </p>
 
-        <h4>4.3.1 Diagramme de classes</h4>
+        <h4>4.3.1 Diagramme de classes logiciel</h4>
+
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Strategie/DiagrammeDeClasseStrategie.vpp">
+                    DiagrammeDeClasseStrategie.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Strategie/DiagrammeDeClasseStrategie.svg">
+                    DiagrammeDeClasseStrategie.svg
+                </a>
+            </li>
+        </ul>
 
         <figure>
             <img
                 src="Design/Strategie/DiagrammeDeClasseStrategie.svg"
                 alt="Diagramme de classes — Stratégie">
+
             <figcaption>
                 Figure 4 — Diagramme de classes du patron Stratégie.
             </figcaption>
@@ -458,10 +531,27 @@
 
         <h4>4.3.2 Diagramme de séquence</h4>
 
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Strategie/DiagrammeDeSequenceStrategie.vpp">
+                    DiagrammeDeSequenceStrategie.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Strategie/DiagrammeDeSequenceStrategie.svg">
+                    DiagrammeDeSequenceStrategie.svg
+                </a>
+            </li>
+        </ul>
+
         <figure>
             <img
                 src="Design/Strategie/DiagrammeDeSequenceStrategie.svg"
                 alt="Diagramme de séquence — Stratégie">
+
             <figcaption>
                 Figure 5 — Diagramme de séquence du patron Stratégie.
             </figcaption>
@@ -470,7 +560,8 @@
         <h4>4.3.3 Description et justification</h4>
 
         <p class="placeholder">
-            [Décrire le fonctionnement du patron et justifier les choix de conception.]
+            [Décrire le fonctionnement du patron, le rôle des classes
+            et justifier les choix de conception.]
         </p>
 
 
@@ -488,15 +579,32 @@
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter]</span>
+            <span class="placeholder">[À compléter, si applicable]</span>
         </p>
 
-        <h4>4.4.1 Diagramme de classes</h4>
+        <h4>4.4.1 Diagramme de classes logiciel</h4>
+
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Observateur/DiagrammeDeClasseObservateur.vpp">
+                    DiagrammeDeClasseObservateur.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Observateur/DiagrammeDeClasseObservateur.svg">
+                    DiagrammeDeClasseObservateur.svg
+                </a>
+            </li>
+        </ul>
 
         <figure>
             <img
                 src="Design/Observateur/DiagrammeDeClasseObservateur.svg"
                 alt="Diagramme de classes — Observateur">
+
             <figcaption>
                 Figure 6 — Diagramme de classes du patron Observateur.
             </figcaption>
@@ -504,10 +612,27 @@
 
         <h4>4.4.2 Diagramme de séquence</h4>
 
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Observateur/DiagrammeDeSequenceObservateur.vpp">
+                    DiagrammeDeSequenceObservateur.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Observateur/DiagrammeDeSequenceObservateur.svg">
+                    DiagrammeDeSequenceObservateur.svg
+                </a>
+            </li>
+        </ul>
+
         <figure>
             <img
                 src="Design/Observateur/DiagrammeDeSequenceObservateur.svg"
                 alt="Diagramme de séquence — Observateur">
+
             <figcaption>
                 Figure 7 — Diagramme de séquence du patron Observateur.
             </figcaption>
@@ -516,7 +641,8 @@
         <h4>4.4.3 Description et justification</h4>
 
         <p class="placeholder">
-            [Décrire le fonctionnement du patron et justifier les choix de conception.]
+            [Décrire le fonctionnement du patron, le rôle des classes
+            et justifier les choix de conception.]
         </p>
 
 
@@ -528,21 +654,38 @@
 
         <p>
             <strong>Objectif :</strong>
-            Permettre l'annulation des opérations effectuées par
-            l'administrateur.
+            Permettre l'exécution et l'annulation des opérations
+            effectuées par l'administrateur.
         </p>
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter]</span>
+            <span class="placeholder">[À compléter, si applicable]</span>
         </p>
 
-        <h4>4.5.1 Diagramme de classes</h4>
+        <h4>4.5.1 Diagramme de classes logiciel</h4>
+
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Commande/DiagrammeDeClasseCommande.vpp">
+                    DiagrammeDeClasseCommande.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Commande/DiagrammeDeClasseCommande.svg">
+                    DiagrammeDeClasseCommande.svg
+                </a>
+            </li>
+        </ul>
 
         <figure>
             <img
                 src="Design/Commande/DiagrammeDeClasseCommande.svg"
                 alt="Diagramme de classes — Commande">
+
             <figcaption>
                 Figure 8 — Diagramme de classes du patron Commande.
             </figcaption>
@@ -550,10 +693,27 @@
 
         <h4>4.5.2 Diagramme de séquence</h4>
 
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Commande/DiagrammeDeSequenceCommande.vpp">
+                    DiagrammeDeSequenceCommande.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Commande/DiagrammeDeSequenceCommande.svg">
+                    DiagrammeDeSequenceCommande.svg
+                </a>
+            </li>
+        </ul>
+
         <figure>
             <img
                 src="Design/Commande/DiagrammeDeSequenceCommande.svg"
                 alt="Diagramme de séquence — Commande">
+
             <figcaption>
                 Figure 9 — Diagramme de séquence du patron Commande.
             </figcaption>
@@ -583,15 +743,32 @@
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter]</span>
+            <span class="placeholder">[À compléter, si applicable]</span>
         </p>
 
-        <h4>4.6.1 Diagramme de classes</h4>
+        <h4>4.6.1 Diagramme de classes logiciel</h4>
+
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Visiteur/DiagrammeDeClasseVisiteur.vpp">
+                    DiagrammeDeClasseVisiteur.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Visiteur/DiagrammeDeClasseVisiteur.svg">
+                    DiagrammeDeClasseVisiteur.svg
+                </a>
+            </li>
+        </ul>
 
         <figure>
             <img
                 src="Design/Visiteur/DiagrammeDeClasseVisiteur.svg"
                 alt="Diagramme de classes — Visiteur">
+
             <figcaption>
                 Figure 10 — Diagramme de classes du patron Visiteur.
             </figcaption>
@@ -599,10 +776,27 @@
 
         <h4>4.6.2 Diagramme de séquence</h4>
 
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Visiteur/DiagrammeDeSequenceVisiteur.vpp">
+                    DiagrammeDeSequenceVisiteur.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Visiteur/DiagrammeDeSequenceVisiteur.svg">
+                    DiagrammeDeSequenceVisiteur.svg
+                </a>
+            </li>
+        </ul>
+
         <figure>
             <img
                 src="Design/Visiteur/DiagrammeDeSequenceVisiteur.svg"
                 alt="Diagramme de séquence — Visiteur">
+
             <figcaption>
                 Figure 11 — Diagramme de séquence du patron Visiteur.
             </figcaption>
@@ -627,19 +821,45 @@
 
         <h2>5. Patrons de conception additionnels</h2>
 
+        <!-- ===================================================== -->
+        <!-- 5.1 PATRON ADDITIONNEL 1 -->
+        <!-- ===================================================== -->
+
         <h3>5.1 Patron additionnel 1 — [Nom du patron]</h3>
 
         <p>
-            <strong>Variante utilisée :</strong>
+            <strong>Objectif :</strong>
             <span class="placeholder">[À compléter]</span>
         </p>
 
-        <h4>5.1.1 Diagramme de classes</h4>
+        <p>
+            <strong>Variante utilisée :</strong>
+            <span class="placeholder">[À compléter, si applicable]</span>
+        </p>
+
+        <h4>5.1.1 Diagramme de classes logiciel</h4>
+
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/PatronsAdditionnels/DiagrammeDeClassePatron1.vpp">
+                    DiagrammeDeClassePatron1.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/PatronsAdditionnels/DiagrammeDeClassePatron1.svg">
+                    DiagrammeDeClassePatron1.svg
+                </a>
+            </li>
+        </ul>
 
         <figure>
             <img
                 src="Design/PatronsAdditionnels/DiagrammeDeClassePatron1.svg"
                 alt="Diagramme de classes — Patron additionnel 1">
+
             <figcaption>
                 Figure 12 — Diagramme de classes du premier patron additionnel.
             </figcaption>
@@ -653,19 +873,45 @@
         </p>
 
 
+        <!-- ===================================================== -->
+        <!-- 5.2 PATRON ADDITIONNEL 2 -->
+        <!-- ===================================================== -->
+
         <h3>5.2 Patron additionnel 2 — [Nom du patron]</h3>
 
         <p>
-            <strong>Variante utilisée :</strong>
+            <strong>Objectif :</strong>
             <span class="placeholder">[À compléter]</span>
         </p>
 
-        <h4>5.2.1 Diagramme de classes</h4>
+        <p>
+            <strong>Variante utilisée :</strong>
+            <span class="placeholder">[À compléter, si applicable]</span>
+        </p>
+
+        <h4>5.2.1 Diagramme de classes logiciel</h4>
+
+        <p><strong>Fichiers concernés :</strong></p>
+
+        <ul>
+            <li class="file">
+                <a href="Design/PatronsAdditionnels/DiagrammeDeClassePatron2.vpp">
+                    DiagrammeDeClassePatron2.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/PatronsAdditionnels/DiagrammeDeClassePatron2.svg">
+                    DiagrammeDeClassePatron2.svg
+                </a>
+            </li>
+        </ul>
 
         <figure>
             <img
                 src="Design/PatronsAdditionnels/DiagrammeDeClassePatron2.svg"
                 alt="Diagramme de classes — Patron additionnel 2">
+
             <figcaption>
                 Figure 13 — Diagramme de classes du deuxième patron additionnel.
             </figcaption>
@@ -689,23 +935,40 @@
 
         <h2>6. Diagramme de paquets</h2>
 
+        <h3>6.1 Fichiers concernés</h3>
+
+        <ul>
+            <li class="file">
+                <a href="Design/Paquets/DiagrammeDePaquets.vpp">
+                    DiagrammeDePaquets.vpp
+                </a>
+            </li>
+
+            <li class="file">
+                <a href="Design/Paquets/DiagrammeDePaquets.svg">
+                    DiagrammeDePaquets.svg
+                </a>
+            </li>
+        </ul>
+
         <figure>
             <img
                 src="Design/Paquets/DiagrammeDePaquets.svg"
                 alt="Diagramme de paquets du design final">
+
             <figcaption>
                 Figure 14 — Diagramme de paquets du design final.
             </figcaption>
         </figure>
 
-        <h3>6.1 Organisation des paquets</h3>
+        <h3>6.2 Organisation des paquets</h3>
 
         <p class="placeholder">
             [Présenter les responsabilités des différents paquets
             et l'organisation générale du système.]
         </p>
 
-        <h3>6.2 Justification</h3>
+        <h3>6.3 Justification</h3>
 
         <p class="placeholder">
             [Justifier le regroupement des classes, les dépendances
@@ -771,11 +1034,13 @@
         <h3>8.1 Fichiers concernés</h3>
 
         <ul>
-            <li>
+            <li class="file">
                 <a href="Code/readme.txt">readme.txt</a>
             </li>
+
             <li class="placeholder">
-                [Ajouter les références vers les fichiers Java.]
+                [Ajouter les références vers les fichiers Java
+                et les fichiers de données.]
             </li>
         </ul>
 
@@ -796,14 +1061,16 @@
         <h3>8.4 Données initiales</h3>
 
         <p class="placeholder">
-            [Présenter les trois vols, trois trajets et trois itinéraires
-            disponibles par défaut.]
+            [Présenter au minimum les trois vols, trois trajets
+            et trois itinéraires disponibles par défaut.]
         </p>
 
         <h3>8.5 Compilation et exécution</h3>
 
         <p class="placeholder">
-            [Présenter les instructions de compilation et d'exécution.]
+            [Présenter les instructions de compilation et d'exécution,
+            ainsi que la démarche de vérification de la cohérence
+            entre le code et le design.]
         </p>
 
     </section>
@@ -835,4 +1102,5 @@
     </section>
 
 </body>
+
 </html>
