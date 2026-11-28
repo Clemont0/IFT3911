@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFT3911 — Devoir 3</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 25px;
+            line-height: 1.6;
+            color: #222;
+        }
+
+        h1, h2, h3, h4 {
+            color: #123b63;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            margin-top: 45px;
+            border-bottom: 2px solid #123b63;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            margin-top: 30px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #aaa;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #eef4f8;
+        }
+
+        figure {
+            margin: 25px auto;
+            text-align: center;
+        }
+
+        figure img {
+            max-width: 95%;
+            height: auto;
+            border: 1px solid #ccc;
+        }
+
+        figcaption {
+            margin-top: 8px;
+            font-style: italic;
+            color: #555;
+        }
+
+        .placeholder {
+            color: #777;
+            font-style: italic;
+        }
+
+        .file, code {
+            font-family: monospace;
+        }
+
+        .hypothese {
+            margin: 15px 0;
+            padding: 10px 15px;
+            border-left: 4px solid #555;
+            background-color: #f5f5f5;
+        }
+
+        .note {
+            background-color: #f4f7fa;
+            border-left: 4px solid #123b63;
+            padding: 12px;
+            margin: 15px 0;
+        }
+
+        pre {
+            background: #f1f1f1;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================================= -->
+    <!-- EN-TÊTE -->
+    <!-- ========================================================= -->
+
+    <header>
+
+        <h1>Rapport — DM3</h1>
+
+        <p><strong>Cours :</strong> IFT3911 — Analyse et conception des logiciels</p>
+        <p><strong>Session :</strong> Automne 2026</p>
+        <p><strong>Enseignant :</strong> Pascal Archambault</p>
+        <p><strong>Date de remise :</strong> 14 décembre 2026</p>
+
+        <h2>Membres de l'équipe</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>4 derniers chiffres</th>
+                    <th>Courriel</th>
+                    <th>Temps consacré au devoir</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Angélique Defert</td>
+                    <td>6677</td>
+                    <td>
+                        <a href="mailto:angelique.defert@umontreal.ca">
+                            angelique.defert@umontreal.ca
+                        </a>
+                    </td>
+                    <td>— heures</td>
+                </tr>
+
+                <tr>
+                    <td>Hugo Bouchard</td>
+                    <td>4787</td>
+                    <td>
+                        <a href="mailto:hugo.bouchard.2@umontreal.ca">
+                            hugo.bouchard.2@umontreal.ca
+                        </a>
+                    </td>
+                    <td>— heures</td>
+                </tr>
+
+                <tr>
+                    <td>Raphaël Tremblay</td>
+                    <td>0319</td>
+                    <td>
+                        <a href="mailto:raphael.tremblay.3@umontreal.ca">
+                            raphael.tremblay.3@umontreal.ca
+                        </a>
+                    </td>
+                    <td>— heures</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <strong>Personne responsable de la remise :</strong>
+            <span class="placeholder">[À compléter]</span>
+        </p>
+
+    </header>
+
+
+    <!-- ========================================================= -->
+    <!-- 1. INTRODUCTION -->
+    <!-- ========================================================= -->
+
+    <section>
+
+        <h2>1. Introduction</h2>
+
+        <p>
+            Ce rapport présente l'intégration de différents patrons de conception
+            au système de réservation de voyages développé lors des devoirs
+            précédents. L'objectif est d'améliorer la qualité, la modularité,
+            la réutilisabilité et l'évolutivité du design logiciel, puis
+            d'implémenter le système en Java conformément au design retenu.
+        </p>
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 2. DISTRIBUTION DES TÂCHES -->
+    <!-- ========================================================= -->
+
+    <section>
+
+        <h2>2. Distribution des tâches</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Tâche</th>
+                    <th>Barème</th>
+                    <th>Angélique Defert</th>
+                    <th>Hugo Bouchard</th>
+                    <th>Raphaël Tremblay</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Patron Fabrique</td>
+                    <td>11%</td>
+                    <td>100%</td>
+                    <td>0%</td>
+                    <td>0%</td>
+                </tr>
+
+                <tr>
+                    <td>Patron Singleton</td>
+                    <td>2%</td>
+                    <td>100%</td>
+                    <td>0%</td>
+                    <td>0%</td>
+                </tr>
+
+                <tr>
+                    <td>Patron Stratégie</td>
+                    <td>8%</td>
+                    <td>100%</td>
+                    <td>0%</td>
+                    <td>0%</td>
+                </tr>
+
+                <tr>
+                    <td>Patron Observateur</td>
+                    <td>11%</td>
+                    <td>100%</td>
+                    <td>0%</td>
+                    <td>0%</td>
+                </tr>
+
+                <tr>
+                    <td>Patron Commande</td>
+                    <td>12%</td>
+                    <td>0%</td>
+                    <td>0%</td>
+                    <td>100%</td>
+                </tr>
+
+                <tr>
+                    <td>Patron Visiteur</td>
+                    <td>13%</td>
+                    <td>0%</td>
+                    <td>0%</td>
+                    <td>100%</td>
+                </tr>
+
+                <tr>
+                    <td>Patron additionnel 1</td>
+                    <td>4%</td>
+                    <td>100%</td>
+                    <td>0%</td>
+                    <td>0%</td>
+                </tr>
+
+                <tr>
+                    <td>Patron additionnel 2</td>
+                    <td>4%</td>
+                    <td>0%</td>
+                    <td>0%</td>
+                    <td>100%</td>
+                </tr>
+
+                <tr>
+                    <td>Diagramme de paquets</td>
+                    <td>5%</td>
+                    <td>0%</td>
+                    <td>0%</td>
+                    <td>100%</td>
+                </tr>
+
+                <tr>
+                    <td>Discussion et justification de la qualité du design</td>
+                    <td>15%</td>
+                    <td>0%</td>
+                    <td>100%</td>
+                    <td>0%</td>
+                </tr>
+
+                <tr>
+                    <td>Génération de code et implémentation Java</td>
+                    <td>15%</td>
+                    <td>0%</td>
+                    <td>100%</td>
+                    <td>0%</td>
+                </tr>
+
+                <tr>
+                    <th>Total pondéré</th>
+                    <th>100%</th>
+                    <th>36%</th>
+                    <th>30%</th>
+                    <th>34%</th>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 3. HYPOTHÈSES -->
+    <!-- ========================================================= -->
+
+    <section>
+
+        <h2>3. Hypothèses</h2>
+
+        <div class="hypothese">
+            <strong>Hypothèse 1 :</strong>
+            <span class="placeholder">[À compléter]</span>
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 4. PATRONS DE CONCEPTION REQUIS -->
+    <!-- ========================================================= -->
+
+    <section>
+
+        <h2>4. Design logiciel — Patrons de conception requis</h2>
+
+        <p>
+            <strong>Projet Visual Paradigm :</strong>
+            <a href="Design/SystemeReservation.vpp">
+                SystemeReservation.vpp
+            </a>
+        </p>
+
+
+        <!-- ===================================================== -->
+        <!-- 4.1 FABRIQUE -->
+        <!-- ===================================================== -->
+
+        <h3 id="fabrique">4.1 Patron Fabrique</h3>
+
+        <p>
+            <strong>Objectif :</strong>
+            Permettre la création transparente des entités associées
+            aux différents modes de transport.
+        </p>
+
+        <p>
+            <strong>Variante utilisée :</strong>
+            <span class="placeholder">[À compléter]</span>
+        </p>
+
+        <h4>4.1.1 Diagramme de classes</h4>
+
+        <figure>
+            <img
+                src="Design/Fabrique/DiagrammeDeClasseFabrique.svg"
+                alt="Diagramme de classes — Fabrique">
+            <figcaption>
+                Figure 1 — Diagramme de classes du patron Fabrique.
+            </figcaption>
+        </figure>
+
+        <h4>4.1.2 Diagramme de séquence</h4>
+
+        <figure>
+            <img
+                src="Design/Fabrique/DiagrammeDeSequenceFabrique.svg"
+                alt="Diagramme de séquence — Fabrique">
+            <figcaption>
+                Figure 2 — Diagramme de séquence du patron Fabrique.
+            </figcaption>
+        </figure>
+
+        <h4>4.1.3 Description et justification</h4>
+
+        <p class="placeholder">
+            [Décrire le fonctionnement du patron et justifier les choix de conception.]
+        </p>
+
+
+        <!-- ===================================================== -->
+        <!-- 4.2 SINGLETON -->
+        <!-- ===================================================== -->
+
+        <h3 id="singleton">4.2 Patron Singleton</h3>
+
+        <p>
+            <strong>Objectif :</strong>
+            Garantir l'utilisation d'une instance unique pour chaque fabrique.
+        </p>
+
+        <p>
+            <strong>Variante utilisée :</strong>
+            <span class="placeholder">[À compléter]</span>
+        </p>
+
+        <h4>4.2.1 Diagramme de classes</h4>
+
+        <figure>
+            <img
+                src="Design/Singleton/DiagrammeDeClasseSingleton.svg"
+                alt="Diagramme de classes — Singleton">
+            <figcaption>
+                Figure 3 — Diagramme de classes du patron Singleton.
+            </figcaption>
+        </figure>
+
+        <h4>4.2.2 Description et justification</h4>
+
+        <p class="placeholder">
+            [Décrire le fonctionnement du patron et justifier les choix de conception.]
+        </p>
+
+
+        <!-- ===================================================== -->
+        <!-- 4.3 STRATÉGIE -->
+        <!-- ===================================================== -->
+
+        <h3 id="strategie">4.3 Patron Stratégie</h3>
+
+        <p>
+            <strong>Objectif :</strong>
+            Permettre de modifier la politique d'attribution des sièges
+            selon la priorité de placement du client.
+        </p>
+
+        <p>
+            <strong>Variante utilisée :</strong>
+            <span class="placeholder">[À compléter]</span>
+        </p>
+
+        <h4>4.3.1 Diagramme de classes</h4>
+
+        <figure>
+            <img
+                src="Design/Strategie/DiagrammeDeClasseStrategie.svg"
+                alt="Diagramme de classes — Stratégie">
+            <figcaption>
+                Figure 4 — Diagramme de classes du patron Stratégie.
+            </figcaption>
+        </figure>
+
+        <h4>4.3.2 Diagramme de séquence</h4>
+
+        <figure>
+            <img
+                src="Design/Strategie/DiagrammeDeSequenceStrategie.svg"
+                alt="Diagramme de séquence — Stratégie">
+            <figcaption>
+                Figure 5 — Diagramme de séquence du patron Stratégie.
+            </figcaption>
+        </figure>
+
+        <h4>4.3.3 Description et justification</h4>
+
+        <p class="placeholder">
+            [Décrire le fonctionnement du patron et justifier les choix de conception.]
+        </p>
+
+
+        <!-- ===================================================== -->
+        <!-- 4.4 OBSERVATEUR -->
+        <!-- ===================================================== -->
+
+        <h3 id="observateur">4.4 Patron Observateur</h3>
+
+        <p>
+            <strong>Objectif :</strong>
+            Maintenir la cohérence entre le modèle interne et les
+            volets administratif et client.
+        </p>
+
+        <p>
+            <strong>Variante utilisée :</strong>
+            <span class="placeholder">[À compléter]</span>
+        </p>
+
+        <h4>4.4.1 Diagramme de classes</h4>
+
+        <figure>
+            <img
+                src="Design/Observateur/DiagrammeDeClasseObservateur.svg"
+                alt="Diagramme de classes — Observateur">
+            <figcaption>
+                Figure 6 — Diagramme de classes du patron Observateur.
+            </figcaption>
+        </figure>
+
+        <h4>4.4.2 Diagramme de séquence</h4>
+
+        <figure>
+            <img
+                src="Design/Observateur/DiagrammeDeSequenceObservateur.svg"
+                alt="Diagramme de séquence — Observateur">
+            <figcaption>
+                Figure 7 — Diagramme de séquence du patron Observateur.
+            </figcaption>
+        </figure>
+
+        <h4>4.4.3 Description et justification</h4>
+
+        <p class="placeholder">
+            [Décrire le fonctionnement du patron et justifier les choix de conception.]
+        </p>
+
+
+        <!-- ===================================================== -->
+        <!-- 4.5 COMMANDE -->
+        <!-- ===================================================== -->
+
+        <h3 id="commande">4.5 Patron Commande</h3>
+
+        <p>
+            <strong>Objectif :</strong>
+            Permettre l'annulation des opérations effectuées par
+            l'administrateur.
+        </p>
+
+        <p>
+            <strong>Variante utilisée :</strong>
+            <span class="placeholder">[À compléter]</span>
+        </p>
+
+        <h4>4.5.1 Diagramme de classes</h4>
+
+        <figure>
+            <img
+                src="Design/Commande/DiagrammeDeClasseCommande.svg"
+                alt="Diagramme de classes — Commande">
+            <figcaption>
+                Figure 8 — Diagramme de classes du patron Commande.
+            </figcaption>
+        </figure>
+
+        <h4>4.5.2 Diagramme de séquence</h4>
+
+        <figure>
+            <img
+                src="Design/Commande/DiagrammeDeSequenceCommande.svg"
+                alt="Diagramme de séquence — Commande">
+            <figcaption>
+                Figure 9 — Diagramme de séquence du patron Commande.
+            </figcaption>
+        </figure>
+
+        <h4>4.5.3 Description et justification</h4>
+
+        <p class="placeholder">
+            [Présenter les classes participant au patron Commande,
+            le fonctionnement de l'exécution et de l'annulation
+            des opérations administratives, ainsi que les choix
+            de conception.]
+        </p>
+
+
+        <!-- ===================================================== -->
+        <!-- 4.6 VISITEUR -->
+        <!-- ===================================================== -->
+
+        <h3 id="visiteur">4.6 Patron Visiteur</h3>
+
+        <p>
+            <strong>Objectif :</strong>
+            Permettre la présentation des vols, trajets et itinéraires
+            selon différents formats de consultation.
+        </p>
+
+        <p>
+            <strong>Variante utilisée :</strong>
+            <span class="placeholder">[À compléter]</span>
+        </p>
+
+        <h4>4.6.1 Diagramme de classes</h4>
+
+        <figure>
+            <img
+                src="Design/Visiteur/DiagrammeDeClasseVisiteur.svg"
+                alt="Diagramme de classes — Visiteur">
+            <figcaption>
+                Figure 10 — Diagramme de classes du patron Visiteur.
+            </figcaption>
+        </figure>
+
+        <h4>4.6.2 Diagramme de séquence</h4>
+
+        <figure>
+            <img
+                src="Design/Visiteur/DiagrammeDeSequenceVisiteur.svg"
+                alt="Diagramme de séquence — Visiteur">
+            <figcaption>
+                Figure 11 — Diagramme de séquence du patron Visiteur.
+            </figcaption>
+        </figure>
+
+        <h4>4.6.3 Description et justification</h4>
+
+        <p class="placeholder">
+            [Présenter les classes participant au patron Visiteur,
+            les différents formats d'affichage et les avantages
+            de la séparation entre les entités et leur présentation.]
+        </p>
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 5. PATRONS ADDITIONNELS -->
+    <!-- ========================================================= -->
+
+    <section>
+
+        <h2>5. Patrons de conception additionnels</h2>
+
+        <h3>5.1 Patron additionnel 1 — [Nom du patron]</h3>
+
+        <p>
+            <strong>Variante utilisée :</strong>
+            <span class="placeholder">[À compléter]</span>
+        </p>
+
+        <h4>5.1.1 Diagramme de classes</h4>
+
+        <figure>
+            <img
+                src="Design/PatronsAdditionnels/DiagrammeDeClassePatron1.svg"
+                alt="Diagramme de classes — Patron additionnel 1">
+            <figcaption>
+                Figure 12 — Diagramme de classes du premier patron additionnel.
+            </figcaption>
+        </figure>
+
+        <h4>5.1.2 Description et justification</h4>
+
+        <p class="placeholder">
+            [Présenter le problème résolu, le fonctionnement du patron
+            et les raisons justifiant son utilisation.]
+        </p>
+
+
+        <h3>5.2 Patron additionnel 2 — [Nom du patron]</h3>
+
+        <p>
+            <strong>Variante utilisée :</strong>
+            <span class="placeholder">[À compléter]</span>
+        </p>
+
+        <h4>5.2.1 Diagramme de classes</h4>
+
+        <figure>
+            <img
+                src="Design/PatronsAdditionnels/DiagrammeDeClassePatron2.svg"
+                alt="Diagramme de classes — Patron additionnel 2">
+            <figcaption>
+                Figure 13 — Diagramme de classes du deuxième patron additionnel.
+            </figcaption>
+        </figure>
+
+        <h4>5.2.2 Description et justification</h4>
+
+        <p class="placeholder">
+            [Présenter le problème résolu, le fonctionnement du patron
+            et les raisons justifiant son utilisation.]
+        </p>
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 6. DIAGRAMME DE PAQUETS -->
+    <!-- ========================================================= -->
+
+    <section>
+
+        <h2>6. Diagramme de paquets</h2>
+
+        <figure>
+            <img
+                src="Design/Paquets/DiagrammeDePaquets.svg"
+                alt="Diagramme de paquets du design final">
+            <figcaption>
+                Figure 14 — Diagramme de paquets du design final.
+            </figcaption>
+        </figure>
+
+        <h3>6.1 Organisation des paquets</h3>
+
+        <p class="placeholder">
+            [Présenter les responsabilités des différents paquets
+            et l'organisation générale du système.]
+        </p>
+
+        <h3>6.2 Justification</h3>
+
+        <p class="placeholder">
+            [Justifier le regroupement des classes, les dépendances
+            entre les paquets et l'intégration des patrons de conception.]
+        </p>
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 7. QUALITÉ DU DESIGN -->
+    <!-- ========================================================= -->
+
+    <section>
+
+        <h2>7. Discussion et justification de la qualité du design</h2>
+
+        <h3>7.1 Comparaison avec le design du DM2</h3>
+
+        <p class="placeholder">
+            [Présenter les améliorations apportées au design précédent.]
+        </p>
+
+        <h3>7.2 Couplage et cohésion</h3>
+
+        <p class="placeholder">
+            [Analyser les effets des patrons sur le couplage
+            et la cohésion des classes et des paquets.]
+        </p>
+
+        <h3>7.3 Principes de conception</h3>
+
+        <p class="placeholder">
+            [Analyser les principes de conception pertinents
+            et leur application dans le nouveau design.]
+        </p>
+
+        <h3>7.4 Stabilité et abstraction</h3>
+
+        <p class="placeholder">
+            [Analyser la stabilité et l'abstraction des paquets,
+            si ces mesures sont retenues.]
+        </p>
+
+        <h3>7.5 Réutilisabilité et évolutivité</h3>
+
+        <p class="placeholder">
+            [Présenter les extensions facilitées par les patrons
+            ainsi que les limites du nouveau design.]
+        </p>
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 8. IMPLÉMENTATION JAVA -->
+    <!-- ========================================================= -->
+
+    <section>
+
+        <h2>8. Génération de code et implémentation en Java</h2>
+
+        <h3>8.1 Fichiers concernés</h3>
+
+        <ul>
+            <li>
+                <a href="Code/readme.txt">readme.txt</a>
+            </li>
+            <li class="placeholder">
+                [Ajouter les références vers les fichiers Java.]
+            </li>
+        </ul>
+
+        <h3>8.2 Génération du code</h3>
+
+        <p class="placeholder">
+            [Décrire la génération du code à partir du design logiciel
+            dans Visual Paradigm.]
+        </p>
+
+        <h3>8.3 Implémentation des patrons</h3>
+
+        <p class="placeholder">
+            [Présenter l'implémentation des six patrons requis,
+            des deux patrons additionnels et du reste du système.]
+        </p>
+
+        <h3>8.4 Données initiales</h3>
+
+        <p class="placeholder">
+            [Présenter les trois vols, trois trajets et trois itinéraires
+            disponibles par défaut.]
+        </p>
+
+        <h3>8.5 Compilation et exécution</h3>
+
+        <p class="placeholder">
+            [Présenter les instructions de compilation et d'exécution.]
+        </p>
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 9. BONUS — INTERFACE GRAPHIQUE -->
+    <!-- Section facultative -->
+    <!-- ========================================================= -->
+
+    <section>
+
+        <h2>9. Bonus — Interface graphique</h2>
+
+        <h3>9.1 Présentation de l'interface</h3>
+
+        <p class="placeholder">
+            [Présenter la fenêtre principale et les interfaces
+            administrateur et client.]
+        </p>
+
+        <h3>9.2 Synchronisation des fenêtres</h3>
+
+        <p class="placeholder">
+            [Expliquer la synchronisation des différentes fenêtres
+            à l'aide du patron Observateur.]
+        </p>
+
+    </section>
+
+</body>
+</html>
