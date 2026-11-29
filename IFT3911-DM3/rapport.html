@@ -805,9 +805,25 @@
         <h4>4.6.3 Description et justification</h4>
 
         <p class="placeholder">
-            [Présenter les classes participant au patron Visiteur,
-            les différents formats d'affichage et les avantages
-            de la séparation entre les entités et leur présentation.]
+            Nous avons utilisé le patron Visiteur classique afin de séparer 
+            la logique d’affichage des entités de voyage. Les classes Vol, 
+            Trajet et Itineraire implémentent l’opération accepter(), qui 
+            délègue le traitement au visiteur approprié par double dispatch.
+        </p>
+        
+        <p class="placeholder">
+            Les classes VisiteurAdministratif et VisiteurClient produisent 
+            des formats adaptés à leur contexte de consultation. Le visiteur 
+            administratif présente les informations de toutes les sections, 
+            tandis que le visiteur client présente uniquement le prix et les 
+            disponibilités de la section recherchée, en plus des informations 
+            générales du voyage.
+        </p>
+        
+        <p class="placeholder">
+            Cette conception favorise la séparation des responsabilités et 
+            permet d’ajouter de nouveaux formats d’affichage sans modifier 
+            les classes de voyage existantes.
         </p>
 
     </section>
