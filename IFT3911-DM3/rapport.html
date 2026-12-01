@@ -660,7 +660,7 @@
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter, si applicable]</span>
+            <span class="placeholder">Patron Commande classique avec historique d'annulation</span>
         </p>
 
         <h4>4.5.1 Diagramme de classes logiciel</h4>
@@ -721,12 +721,27 @@
 
         <h4>4.5.3 Description et justification</h4>
 
-        <p class="placeholder">
-            [Présenter les classes participant au patron Commande,
-            le fonctionnement de l'exécution et de l'annulation
-            des opérations administratives, ainsi que les choix
-            de conception.]
-        </p>
+            <p class="placeholder">
+                Nous avons utilisé le patron Commande afin de permettre
+                l'exécution et l'annulation des opérations administratives.
+                Chaque opération est encapsulée dans une commande concrète
+                qui implémente les méthodes executer() et annuler().
+            </p>
+            
+            <p class="placeholder">
+                Le ControleurAdministration crée les commandes et les transmet
+                à HistoriqueCommandes, qui conserve les commandes exécutées
+                avec succès dans une pile. Lors d'une annulation, la dernière
+                commande est récupérée et retirée de la pile uniquement si
+                son annulation réussit.
+            </p>
+            
+            <p class="placeholder">
+                Cette conception permet de séparer la gestion des opérations
+                administratives de leur exécution dans SystemeReservation.
+                Elle facilite également l'ajout de nouvelles commandes sans
+                modifier le fonctionnement de l'historique.
+            </p>
 
 
         <!-- ===================================================== -->
