@@ -281,7 +281,7 @@
                 </tr>
 
                 <tr>
-                    <td>Patron additionnel 2</td>
+                    <td>Patron additionnel 2 (Patron Mémento) </td>
                     <td>4%</td>
                     <td>0%</td>
                     <td>0%</td>
@@ -908,16 +908,19 @@
         <!-- 5.2 PATRON ADDITIONNEL 2 -->
         <!-- ===================================================== -->
 
-        <h3>5.2 Patron additionnel 2 — [Nom du patron]</h3>
+        <h3>5.2 Patron additionnel 2 — Patron Memento</h3>
 
         <p>
             <strong>Objectif :</strong>
-            <span class="placeholder">[À compléter]</span>
+            <span class="placeholder">Sauvegarder et restaurer l'état précédent d'un lieu
+                lors de l'annulation d'une modification, sans violer
+                son encapsulation.</span>
         </p>
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter, si applicable]</span>
+            <span class="placeholder">Mémento classique combiné au patron Commande,
+                avec un mémento immuable.</span>
         </p>
 
         <h4>5.2.1 Diagramme de classes logiciel</h4>
@@ -926,34 +929,49 @@
 
         <ul>
             <li class="file">
-                <a href="Design/PatronsAdditionnels/DiagrammeDeClassePatron2.vpp">
-                    DiagrammeDeClassePatron2.vpp
+                <a href="Design/Memento/DiagrammeDeClasseMemento.vpp">
+                    DiagrammeDeClasseMemento.vpp
                 </a>
             </li>
 
             <li class="file">
-                <a href="Design/PatronsAdditionnels/DiagrammeDeClassePatron2.svg">
-                    DiagrammeDeClassePatron2.svg
+                <a href="Design/Memento/DiagrammeDeClasseMemento.svg">
+                    DiagrammeDeClasseMemento.svg
                 </a>
             </li>
         </ul>
 
         <figure>
             <img
-                src="Design/PatronsAdditionnels/DiagrammeDeClassePatron2.svg"
-                alt="Diagramme de classes — Patron additionnel 2">
+                src="Design/Memento/DiagrammeDeClasseMemento.svg"
+                alt="Diagramme de classes — Patron Memento">
 
             <figcaption>
-                Figure 13 — Diagramme de classes du deuxième patron additionnel.
+                Figure 13 — Diagramme de classes Memento.
             </figcaption>
         </figure>
 
         <h4>5.2.2 Description et justification</h4>
 
-        <p class="placeholder">
-            [Présenter le problème résolu, le fonctionnement du patron
-            et les raisons justifiant son utilisation.]
-        </p>
+        
+            <p class="placeholder">
+                Nous avons choisi le patron Mémento pour compléter le patron
+                Commande et faciliter l'annulation des modifications apportées
+                aux lieux.
+            </p>
+            
+            <p class="placeholder">
+                Avant de modifier un lieu, la commande conserve son état
+                précédent dans un objet MementoLieu. Lors d'une annulation,
+                cet état est restauré sans que la commande ait besoin
+                d'accéder directement au contenu du mémento.
+            </p>
+            
+            <p class="placeholder">
+                Ce patron permet de préserver l'encapsulation des données
+                et de séparer la sauvegarde de l'état de la logique
+                d'exécution des commandes.
+            </p>
 
     </section>
 
