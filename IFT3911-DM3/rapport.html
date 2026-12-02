@@ -145,7 +145,7 @@
                             angelique.defert@umontreal.ca
                         </a>
                     </td>
-                    <td>— heures</td>
+                    <td>— 11 heures</td>
                 </tr>
 
                 <tr>
@@ -273,7 +273,7 @@
                 </tr>
 
                 <tr>
-                    <td>Patron additionnel 1</td>
+                    <td>Patron additionnel 1 (Patron État) </td>
                     <td>4%</td>
                     <td>100%</td>
                     <td>0%</td>
@@ -340,6 +340,33 @@
             <span class="placeholder">Une commande dont l'annulation échoue demeure dans l'historique</span>
         </div>
 
+        <div class="hypothese">
+            <strong>Hypothèse 2 :</strong>
+            La création et la configuration complète d'une entité de voyage constituent deux étapes distinctes. Les fabriques instancient
+            les entités à partir de leurs informations communes. Les associations et caractéristiques spécifiques sont ensuite
+            configurées et les contraintes métier sont vérifiées avant leur enregistrement dans le système de réservation
+        </div>
+        
+        <div class="hypothese">
+            <strong>Hypothèse 3 :</strong>
+            Lors de l'attribution d'un siège si aucun siège disponible ne correspond à la priorité de placement choisie par le client
+            un autre siège disponible dans la section demandée est sélectionné. Si aucun siège n'est disponible aucune réservation n'est créée
+        </div>
+        
+        <div class="hypothese">
+            <strong>Hypothèse 4 :</strong>
+            Les vues administratives et clientes utilisent un modèle interne commun. Chaque vue s'inscrit auprès du système lors de sa création
+            et se désinscrit lors de sa fermeture. Les notifications sont déclenchées après la mise à jour effective des données
+        </div>
+        
+        <div class="hypothese">
+            <strong>Hypothèse 5 :</strong>
+            Une réservation nouvellement créée possède l'état réservée. Elle peut être confirmée après un paiement réussi avant
+            l'expiration du délai de 24 heures ou expirer lorsque ce délai est atteint. Les états confirmée et expirée sont considérés
+            comme terminaux dans le cycle de vie retenu
+        </div>
+
+
     </section>
 
 
@@ -365,7 +392,7 @@
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter, si applicable]</span>
+            Fabrique abstraite (<em>Abstract Factory</em>)
         </p>
 
         <h4>4.1.1 Diagramme de classes logiciel</h4>
@@ -374,21 +401,21 @@
 
         <ul>
             <li class="file">
-                <a href="Design/Fabrique/DiagrammeDeClasseFabrique.vpp">
-                    DiagrammeDeClasseFabrique.vpp
+                <a href="Design/Fabrique/Patron_FabriqueAbstraite.vpp">
+                    Patron_FabriqueAbstraite.vpp
                 </a>
             </li>
 
             <li class="file">
-                <a href="Design/Fabrique/DiagrammeDeClasseFabrique.svg">
-                    DiagrammeDeClasseFabrique.svg
+                <a href="Design/Fabrique/Patron_FabriqueAbstraite.svg">
+                    Patron_FabriqueAbstraite.svg
                 </a>
             </li>
         </ul>
 
         <figure>
             <img
-                src="Design/Fabrique/DiagrammeDeClasseFabrique.svg"
+                src="Design/Fabrique/Patron_FabriqueAbstraite.svg"
                 alt="Diagramme de classes — Fabrique">
 
             <figcaption>
@@ -402,21 +429,21 @@
 
         <ul>
             <li class="file">
-                <a href="Design/Fabrique/DiagrammeDeSequenceFabrique.vpp">
-                    DiagrammeDeSequenceFabrique.vpp
+                <a href="Design/Fabrique/Sequence_FabriqueAbstraite.vpp">
+                    Sequence_FabriqueAbstraite.vpp
                 </a>
             </li>
 
             <li class="file">
-                <a href="Design/Fabrique/DiagrammeDeSequenceFabrique.svg">
-                    DiagrammeDeSequenceFabrique.svg
+                <a href="Design/Fabrique/Sequence_FabriqueAbstraite.svg">
+                    Sequence_FabriqueAbstraite.svg
                 </a>
             </li>
         </ul>
 
         <figure>
             <img
-                src="Design/Fabrique/DiagrammeDeSequenceFabrique.svg"
+                src="Design/Fabrique/Sequence_FabriqueAbstraite.svg"
                 alt="Diagramme de séquence — Fabrique">
 
             <figcaption>
@@ -427,8 +454,25 @@
         <h4>4.1.3 Description et justification</h4>
 
         <p class="placeholder">
-            [Décrire le fonctionnement du patron, le rôle des classes
-            et justifier les choix de conception.]
+            Nous avons choisi le patron Fabrique abstraite afin de permettre la création de familles d'entités 
+            associées aux différents modes de transport sans que le code client dépende directement de leurs
+            classes concrètes
+
+            La classe abstraite FabriqueVoyage définit les opérations communes de creerLieu(), creerVoyage() et creerEntiteExploitation().
+            Les fabriques concrètes FabriqueAerienne, FabriqueFerroviaire et FabriqueNaval redéfinissent ces opérations afin de créer
+            respectivement les entités aériennes (aéroports, compagnies aériennes et vols), ferroviaires (gares, lignes de train et
+            trajets) et navales (ports, compagnies de croisière et itinéraires)
+
+            Les classes Lieu et Voyage ainsi que l'interface EntiteExploitation permettent de manipuler les différentes entités à travers des
+            types communs. Les fabriques se chargent de leur instanciation alors que leur configuration complète et la validation des
+            contraintes métier sont effectuées avant leur enregistrement dans SystemeReservation
+
+            Le diagramme de séquence illustre la création d'un aéroport. Le ControleurAdministration sollicite une fabrique concrète
+            manipulée à travers le type abstrait FabriqueVoyage. La fabrique instancie l'aéroport et retourne un objet de type Lieu que
+            le contrôleur transmet ensuite au système de réservation.
+
+            Cette conception réduit le couplage entre le contrôleur et les classes concrètes centralise la logique de création des entités
+            et facilite l'intégration de nouvelles familles de transport sans modifier le fonctionnement général de leur création
         </p>
 
 
@@ -445,7 +489,7 @@
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter, si applicable]</span>
+            Initialisation immédiate (<em>Eager Initialization</em>).
         </p>
 
         <h4>4.2.1 Diagramme de classes logiciel</h4>
@@ -454,21 +498,21 @@
 
         <ul>
             <li class="file">
-                <a href="Design/Singleton/DiagrammeDeClasseSingleton.vpp">
-                    DiagrammeDeClasseSingleton.vpp
+                <a href="Design/Singleton/Patron_Singleton.vpp">
+                    Patron_Singleton.vpp
                 </a>
             </li>
 
             <li class="file">
-                <a href="Design/Singleton/DiagrammeDeClasseSingleton.svg">
-                    DiagrammeDeClasseSingleton.svg
+                <a href="Design/Singleton/Patron_Singleton.svg">
+                    Patron_Singleton.svg
                 </a>
             </li>
         </ul>
 
         <figure>
             <img
-                src="Design/Singleton/DiagrammeDeClasseSingleton.svg"
+                src="Design/Singleton/Patron_Singleton.svg"
                 alt="Diagramme de classes — Singleton">
 
             <figcaption>
@@ -479,8 +523,19 @@
         <h4>4.2.2 Description et justification</h4>
 
         <p class="placeholder">
-            [Décrire le fonctionnement du patron, le rôle des classes
-            et justifier les choix de conception.]
+            Le patron Singleton est appliqué aux trois fabriques concrètes FabriqueAerienne, FabriqueFerroviaire et FabriqueNaval.
+            L'objectif est de garantir l'utilisation d'une instance unique pour chaque type de fabrique au sein du système de réservation
+
+            Chaque fabrique concrète possède un constructeur privé un attribut statique privé contenant son instance unique et une
+            méthode statique publique getInstance() permettant d'y accéder. L'instance est initialisée lors de 
+            l'initialisation de la classe et sa référence ne peut pas être réaffectée
+
+            Cette variante permet de disposer directement des instances nécessaires sans effectuer de vérification préalable de leur
+            existence lors de chaque appel à getInstance(). Les fabriques ne nécessitant pas d'état propre à chaque utilisateur leurs
+            instances peuvent être partagées entre les différents composants du système
+
+            L'association des patrons Singleton et Fabrique abstraite permet ainsi de centraliser l'accès aux fabriques et d'éviter
+            la création répétée d'instances de celles-ci tout en conservant la séparation entre les différentes familles d'entités de voyage
         </p>
 
 
@@ -498,7 +553,7 @@
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter, si applicable]</span>
+                Patron Stratégie classique avec sélection dynamique de la stratégie de placement
         </p>
 
         <h4>4.3.1 Diagramme de classes logiciel</h4>
@@ -507,21 +562,21 @@
 
         <ul>
             <li class="file">
-                <a href="Design/Strategie/DiagrammeDeClasseStrategie.vpp">
-                    DiagrammeDeClasseStrategie.vpp
+                <a href="Design/Strategie/Patron_Strategie.vpp">
+                    Patron_Strategie.vpp
                 </a>
             </li>
 
             <li class="file">
-                <a href="Design/Strategie/DiagrammeDeClasseStrategie.svg">
-                    DiagrammeDeClasseStrategie.svg
+                <a href="Design/Strategie/Patron_Strategie.svg">
+                    Patron_Strategie.svg
                 </a>
             </li>
         </ul>
 
         <figure>
             <img
-                src="Design/Strategie/DiagrammeDeClasseStrategie.svg"
+                src="Design/Strategie/Patron_Strategie.svg"
                 alt="Diagramme de classes — Stratégie">
 
             <figcaption>
@@ -535,21 +590,21 @@
 
         <ul>
             <li class="file">
-                <a href="Design/Strategie/DiagrammeDeSequenceStrategie.vpp">
-                    DiagrammeDeSequenceStrategie.vpp
+                <a href="Design/Strategie/Sequence_Strategie.vpp">
+                    Sequence_Strategie.vpp
                 </a>
             </li>
 
             <li class="file">
-                <a href="Design/Strategie/DiagrammeDeSequenceStrategie.svg">
-                    DiagrammeDeSequenceStrategie.svg
+                <a href="Design/Strategie/Sequence_Strategie.svg">
+                    Sequence_Strategie.svg
                 </a>
             </li>
         </ul>
 
         <figure>
             <img
-                src="Design/Strategie/DiagrammeDeSequenceStrategie.svg"
+                src="Design/Strategie/Sequence_Strategie.svg"
                 alt="Diagramme de séquence — Stratégie">
 
             <figcaption>
@@ -560,8 +615,29 @@
         <h4>4.3.3 Description et justification</h4>
 
         <p class="placeholder">
-            [Décrire le fonctionnement du patron, le rôle des classes
-            et justifier les choix de conception.]
+            Nous avons utilisé le patron Stratégie pour séparer la politique d'attribution des sièges du processus de réservation.
+            Ce patron permet de sélectionner un siège disponible en fonction de la priorité de placement indiquée par le client
+            aussi bien pour les voyages aériens que ferroviaires
+            
+            L'interface StrategiePlacement définit l'opération commune selectionnerSiege(). Les classes PlacementFenetre et
+            PlacementAile implémentent cette interface et encapsulent chacune un algorithme de sélection correspondant à une
+            priorité de placement
+            
+            La classe abstraite Siege permet de manipuler uniformément les objets SiegeAerien et SiegeFerroviaire. Les stratégies
+            peuvent ainsi être utilisées pour les deux modes de transport sans dépendre directement de leurs classes concrètes.
+            Les cabines ne sont pas concernées par cette politique de placement
+            
+            Le GestionnaireReservation joue le rôle de contexte et conserve une référence vers la stratégie courante. 
+            Le ControleurReservation sélectionne la stratégie correspondant à la priorité du client et la transmet au gestionnaire 
+            à l'aide de definirStrategie(). Le gestionnaire délègue ensuite la sélection du siège à cette stratégie
+            
+            Le diagramme de séquence illustre une réservation avec une priorité de placement côté fenêtre. Les sièges disponibles
+            sont récupérés puis la stratégie sélectionne un siège. Si un siège est retourné une réservation est créée et
+            enregistrée. A l'inverse aucune réservation n'est créée
+            
+            Cette conception favorise la séparation des responsabilitée la réutilisation des algorithmes de placement et leur
+            interchangeabilité. Une nouvelle politique d'attribution  peut être introduite en implémentant StrategiePlacement
+            et en adaptant la sélection de la stratégie sans modifier le processus général de réservation.
         </p>
 
 
@@ -579,7 +655,7 @@
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter, si applicable]</span>
+            Variante Pull du patron Observateur.
         </p>
 
         <h4>4.4.1 Diagramme de classes logiciel</h4>
@@ -588,21 +664,21 @@
 
         <ul>
             <li class="file">
-                <a href="Design/Observateur/DiagrammeDeClasseObservateur.vpp">
-                    DiagrammeDeClasseObservateur.vpp
+                <a href="Design/Observateur/Patron_Observateur.vpp">
+                    Patron_Observateur.vpp
                 </a>
             </li>
 
             <li class="file">
-                <a href="Design/Observateur/DiagrammeDeClasseObservateur.svg">
-                    DiagrammeDeClasseObservateur.svg
+                <a href="Design/Observateur/Patron_Observateur.svg">
+                    Patron_Observateur.svg
                 </a>
             </li>
         </ul>
 
         <figure>
             <img
-                src="Design/Observateur/DiagrammeDeClasseObservateur.svg"
+                src="Design/Observateur/Patron_Observateur.svg"
                 alt="Diagramme de classes — Observateur">
 
             <figcaption>
@@ -616,21 +692,21 @@
 
         <ul>
             <li class="file">
-                <a href="Design/Observateur/DiagrammeDeSequenceObservateur.vpp">
-                    DiagrammeDeSequenceObservateur.vpp
+                <a href="Design/Observateur/Sequence_Observateur.vpp">
+                    Sequence_Observateur.vpp
                 </a>
             </li>
 
             <li class="file">
-                <a href="Design/Observateur/DiagrammeDeSequenceObservateur.svg">
-                    DiagrammeDeSequenceObservateur.svg
+                <a href="Design/Observateur/Sequence_Observateur.svg">
+                    Sequence_Observateur.svg
                 </a>
             </li>
         </ul>
 
         <figure>
             <img
-                src="Design/Observateur/DiagrammeDeSequenceObservateur.svg"
+                src="Design/Observateur/Sequence_Observateur.svg"
                 alt="Diagramme de séquence — Observateur">
 
             <figcaption>
@@ -641,8 +717,33 @@
         <h4>4.4.3 Description et justification</h4>
 
         <p class="placeholder">
-            [Décrire le fonctionnement du patron, le rôle des classes
-            et justifier les choix de conception.]
+            Nous avons utilisé le patron Observateur pour maintenir la cohérence entre le modèle interne du système de réservation
+            et les différentes vues administratives et clientes. Plusieurs vues peuvent ainsi être ouvertes simultanément
+            sans posséder de dépendance directe entre elles
+
+            La classe abstraite Sujet définit les opérations attacher(), detacher() et notifier() permettant respectivement d'inscrire,
+            de désinscrire et de notifier les observateurs. SystemeReservation joue le rôle de sujet concret et déclenche
+            une notification après toute modification réussie du modèle
+            
+            La classe abstraite Observateur définit l'opération actualiser(). Les classes VueAdministration et VueClient constituent les
+            observateurs concrets. Chaque vue s'inscrit auprès du système lors de sa création et se désinscrit lors de sa fermeture
+            
+            Nous avons retenu la variante Pull, dans laquelle le sujet informe les observateurs d'une modification sans leur transmettre
+            directement les données modifiées. Chaque observateur récupère ensuite les informations nécessaires auprès du système.
+            VueAdministration utilise getVoyages() tandis que VueClient utilise rechercherVoyageDisponibles() en conservant ses propres
+            critères de recherche
+            
+            Le GestionnaireReservation participe également au mécanisme de notification. Après une création, une confirmation ou une
+            expiration de réservation modifiant l'état du modèle il sollicite notifier() auprès de SystemeReservation après
+            la mise à jour effective des données
+            
+            Le diagramme de séquence illustre l'ajout d'un voyage par l'administrateur. Une fois le voyage ajouté, le système
+            notifie les observateurs inscrits. Les vues administratives et clientes récupèrent donc leurs données actualisées
+            indépendamment les unes des autres
+            
+            Cette conception réduit le couplage entre le modèle et les vues favorise leur indépendance et facilite l'ajout de
+            nouveaux observateurs. Elle permet également de maintenir la cohérence des informations affichées comme les
+            disponibilités des sièges et des cabines
         </p>
 
 
@@ -856,16 +957,16 @@
         <!-- 5.1 PATRON ADDITIONNEL 1 -->
         <!-- ===================================================== -->
 
-        <h3>5.1 Patron additionnel 1 — [Nom du patron]</h3>
+        <h3>5.1 Patron additionnel 1 — Patron État </h3>
 
         <p>
             <strong>Objectif :</strong>
-            <span class="placeholder">[À compléter]</span>
+            Encapsuler les comportements associés aux différents états d'une réservation et contrôler les transitions entre ces états.
         </p>
 
         <p>
             <strong>Variante utilisée :</strong>
-            <span class="placeholder">[À compléter, si applicable]</span>
+            Patron État (<em>State</em>) avec plusieurs opérations comportementales et transitions gérées par les états concrets.
         </p>
 
         <h4>5.1.1 Diagramme de classes logiciel</h4>
@@ -874,22 +975,22 @@
 
         <ul>
             <li class="file">
-                <a href="Design/PatronsAdditionnels/DiagrammeDeClassePatron1.vpp">
-                    DiagrammeDeClassePatron1.vpp
+                <a href="Design/Etat/Patron_Etat.vpp">
+                    Patron_Etat.vpp
                 </a>
             </li>
 
             <li class="file">
-                <a href="Design/PatronsAdditionnels/DiagrammeDeClassePatron1.svg">
-                    DiagrammeDeClassePatron1.svg
+                <a href="Design/Etat/Patron_Etat.svg">
+                    Patron_Etat.svg
                 </a>
             </li>
         </ul>
 
         <figure>
             <img
-                src="Design/PatronsAdditionnels/DiagrammeDeClassePatron1.svg"
-                alt="Diagramme de classes — Patron additionnel 1">
+                src="Design/Etat/Patron_Etat.svg"
+                alt="Diagramme de classes — Patron additionnel 1 - Patron État">
 
             <figcaption>
                 Figure 12 — Diagramme de classes du premier patron additionnel.
@@ -899,8 +1000,30 @@
         <h4>5.1.2 Description et justification</h4>
 
         <p class="placeholder">
-            [Présenter le problème résolu, le fonctionnement du patron
-            et les raisons justifiant son utilisation.]
+            Nous avons choisi le patron État pour gérer le cycle de vie des réservations. Dans le design précédent l'état d'une
+            réservation était représenté par l'énumération StatutReservation. Mais les comportements autorisés diffèrent selon que
+            la réservation est réservée, confirmée ou expirée
+            
+            La classe Reservation joue le rôle de contexte et conserve une référence vers son état courant à travers l'interface
+            EtatReservation. Cette interface définit les opérations verifierValidite(), confirmer(), expirer() et getStatut().
+            Les classes EtatReservee, EtatConfirmee et EtatExpiree implémentent ces opérations selon leurs règles respectives
+            
+            Une réservation est initialement associée à EtatReservee. Elle peut évoluer vers EtatConfirmee après un paiement réussi
+            avant l'expiration du délai de 24 heures ou vers EtatExpiree lorsque ce délai est atteint. Les transitions sont déclenchées
+            par les états concrets à l'aide de changerEtat(). Les états confirmée et expirée n'autorisent aucune nouvelle
+            transition dans le cycle de vie retenu
+            
+            L'énumération StatutReservation est conservée afin de permettre aux autres composants du système de consulter le statut
+            d'une réservation à travers getStatut(). Le statut est obtenu à partir de l'état courant plutôt que conservé dans un
+            attribut indépendant ce qui évite les incohérences entre les deux représentations
+            
+            Ce patron complète le patron Observateur puisque lorsqu'une transition modifie effectivement l'état d'une réservation le gestionnaire
+            doit déclencher une notification après la mise à jour des données concernées. Lors d'une expiration l'unité réservée
+            redevient disponible pour le voyage correspondant
+            
+            Cette conception améliore la cohésion des classes en regroupant les comportements propres à chaque état. Elle limite la
+            multiplication des structures conditionnelles dans Reservation et facilite l'évolution des règles de transition ainsi que
+            l'introduction éventuelle de nouveaux états.
         </p>
 
 
