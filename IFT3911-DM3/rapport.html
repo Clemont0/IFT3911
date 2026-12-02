@@ -145,7 +145,7 @@
                             angelique.defert@umontreal.ca
                         </a>
                     </td>
-                    <td>— 11 heures</td>
+                    <td>11 heures</td>
                 </tr>
 
                 <tr>
@@ -167,7 +167,7 @@
                             raphael.tremblay.3@umontreal.ca
                         </a>
                     </td>
-                    <td>— heures</td>
+                    <td>+/-12 heures</td>
                 </tr>
 
             </tbody>
@@ -337,33 +337,52 @@
 
         <div class="hypothese">
             <strong>Hypothèse 1 :</strong>
-            <span class="placeholder">Une commande dont l'annulation échoue demeure dans l'historique</span>
+            Une commande dont l'annulation échoue demeure dans l'historique.
         </div>
 
         <div class="hypothese">
             <strong>Hypothèse 2 :</strong>
             La création et la configuration complète d'une entité de voyage constituent deux étapes distinctes. Les fabriques instancient
             les entités à partir de leurs informations communes. Les associations et caractéristiques spécifiques sont ensuite
-            configurées et les contraintes métier sont vérifiées avant leur enregistrement dans le système de réservation
+            configurées et les contraintes métier sont vérifiées avant leur enregistrement dans le système de réservation.
         </div>
         
         <div class="hypothese">
             <strong>Hypothèse 3 :</strong>
             Lors de l'attribution d'un siège si aucun siège disponible ne correspond à la priorité de placement choisie par le client
-            un autre siège disponible dans la section demandée est sélectionné. Si aucun siège n'est disponible aucune réservation n'est créée
+            un autre siège disponible dans la section demandée est sélectionné. Si aucun siège n'est disponible aucune réservation n'est créée.
         </div>
         
         <div class="hypothese">
             <strong>Hypothèse 4 :</strong>
             Les vues administratives et clientes utilisent un modèle interne commun. Chaque vue s'inscrit auprès du système lors de sa création
-            et se désinscrit lors de sa fermeture. Les notifications sont déclenchées après la mise à jour effective des données
+            et se désinscrit lors de sa fermeture. Les notifications sont déclenchées après la mise à jour effective des données.
         </div>
         
         <div class="hypothese">
             <strong>Hypothèse 5 :</strong>
             Une réservation nouvellement créée possède l'état réservée. Elle peut être confirmée après un paiement réussi avant
             l'expiration du délai de 24 heures ou expirer lorsque ce délai est atteint. Les états confirmée et expirée sont considérés
-            comme terminaux dans le cycle de vie retenu
+            comme terminaux dans le cycle de vie retenu.
+        </div>
+
+        <div class="hypothese">
+            <strong>Hypothèse 6 :</strong>
+            Les opérations administratives sont annulées dans l'ordre inverse de leur exécution. 
+            Seules les commandes exécutées avec succès sont conservées dans l'historique.        
+        </div>
+
+        <div class="hypothese">
+            <strong>Hypothèse 7 :</strong>
+            Lors de la modification d'un lieu, l'objet existant est conservé afin de préserver ses associations 
+            avec les voyages. Son état précédent est sauvegardé dans un mémento immuable avant la modification, 
+            ce qui permet de restaurer ses attributs en cas d'annulation.
+        </div>
+
+        <div class="hypothese">
+            <strong>Hypothèse 8 :</strong>
+            La consultation d'un voyage par un client ou un administrateur ne modifie pas les données du système. Les visiteurs produisent 
+            uniquement une représentation textuelle des informations selon le contexte de consultation.
         </div>
 
 
@@ -822,27 +841,21 @@
 
         <h4>4.5.3 Description et justification</h4>
 
-            <p class="placeholder">
-                Nous avons utilisé le patron Commande afin de permettre
-                l'exécution et l'annulation des opérations administratives.
-                Chaque opération est encapsulée dans une commande concrète
-                qui implémente les méthodes executer() et annuler().
-            </p>
-            
-            <p class="placeholder">
-                Le ControleurAdministration crée les commandes et les transmet
-                à HistoriqueCommandes, qui conserve les commandes exécutées
-                avec succès dans une pile. Lors d'une annulation, la dernière
-                commande est récupérée et retirée de la pile uniquement si
-                son annulation réussit.
-            </p>
-            
-            <p class="placeholder">
-                Cette conception permet de séparer la gestion des opérations
-                administratives de leur exécution dans SystemeReservation.
-                Elle facilite également l'ajout de nouvelles commandes sans
-                modifier le fonctionnement de l'historique.
-            </p>
+        <p class="placeholder">
+            Lorsqu'un administrateur ajoute un voyage, modifie un prix ou supprime
+            un lieu, le système doit être en mesure de revenir à son état précédent.
+            Le patron Commande répond à ce besoin en représentant chaque opération
+            administrative sous la forme d'un objet indépendant. Chaque commande
+            possède les informations nécessaires à son exécution et à son annulation.
+            Par exemple, CommandeAjouterVoyage conserve une référence vers le voyage
+            ajouté afin de pouvoir le supprimer lors d'une annulation, tandis que
+            CommandeModifierPrix conserve l'ancien prix de la section afin de pouvoir
+            le rétablir. Toutes les commandes concrètes implémentent l'interface
+            Commande, qui définit les méthodes executer() et annuler(). Cette
+            interface commune permet de manipuler les différentes opérations
+            administratives de manière uniforme, même si leur comportement
+            et les informations qu'elles doivent conserver diffèrent.
+        </p>
 
 
         <!-- ===================================================== -->
@@ -920,27 +933,29 @@
 
         <h4>4.6.3 Description et justification</h4>
 
-        <p class="placeholder">
-            Nous avons utilisé le patron Visiteur classique afin de séparer 
-            la logique d’affichage des entités de voyage. Les classes Vol, 
-            Trajet et Itineraire implémentent l’opération accepter(), qui 
-            délègue le traitement au visiteur approprié par double dispatch.
-        </p>
-        
-        <p class="placeholder">
-            Les classes VisiteurAdministratif et VisiteurClient produisent 
-            des formats adaptés à leur contexte de consultation. Le visiteur 
-            administratif présente les informations de toutes les sections, 
-            tandis que le visiteur client présente uniquement le prix et les 
-            disponibilités de la section recherchée, en plus des informations 
-            générales du voyage.
-        </p>
-        
-        <p class="placeholder">
-            Cette conception favorise la séparation des responsabilités et 
-            permet d’ajouter de nouveaux formats d’affichage sans modifier 
-            les classes de voyage existantes.
-        </p>
+            <p class="placeholder">
+                Puisque les administrateurs et les clients n’ont pas besoin de consulter 
+                les mêmes informations sur un voyage, nous avons utilisé le patron 
+                Visiteur pour distinguer leurs formats d’affichage. Les classes Vol, 
+                Trajet et Itineraire possèdent chacune une méthode accepter() qui, 
+                grâce au mécanisme de double dispatch, permet d’appeler la méthode 
+                visiter() correspondant au type de voyage et au visiteur utilisé.
+            </p>
+            
+            <p class="placeholder">
+                Le VisiteurAdministratif présente les informations de toutes les 
+                sections du voyage, notamment leur capacité, leur prix et le nombre 
+                de places réservées. Le VisiteurClient présente les informations 
+                générales du voyage ainsi que le prix et les disponibilités de 
+                la section recherchée.
+            </p>
+            
+            <p class="placeholder">
+                Ce choix permet de centraliser la logique d’affichage dans les 
+                visiteurs plutôt que de la répartir dans les classes Vol, Trajet 
+                et Itineraire. Il devient ainsi possible d’ajouter de nouveaux 
+                formats d’affichage sans modifier les classes de voyage existantes.
+            </p>
 
     </section>
 
@@ -1078,7 +1093,7 @@
 
         
             <p class="placeholder">
-                Nous avons choisi le patron Mémento pour compléter le patron
+                Nous utilisons le patron Mémento pour compléter le patron
                 Commande et faciliter l'annulation des modifications apportées
                 aux lieux.
             </p>
@@ -1135,16 +1150,71 @@
 
         <h3>6.2 Organisation des paquets</h3>
 
-        <p class="placeholder">
-            [Présenter les responsabilités des différents paquets
-            et l'organisation générale du système.]
+        <p>
+            Le système est organisé en huit paquets, chacun regroupant
+            les classes selon leurs responsabilités :
         </p>
+
+        <ul>
+            <li><strong>Presentation :</strong> regroupe les interfaces
+                utilisateur et les vues administrateur et client.</li>
+
+            <li><strong>Application :</strong> regroupe les contrôleurs
+                responsables de la coordination des opérations du système.</li>
+
+            <li><strong>Modele :</strong> assure la gestion du système
+                de réservation et la notification des observateurs.</li>
+
+            <li><strong>Domaine :</strong> regroupe les entités métier
+                communes ainsi que celles propres aux transports aérien,
+                ferroviaire et naval.</li>
+
+            <li><strong>Commandes :</strong> regroupe les commandes
+                administratives et leur historique d'exécution.</li>
+
+            <li><strong>Fabriques :</strong> assure la création des
+                différentes entités selon le mode de transport.</li>
+
+            <li><strong>Visiteurs :</strong> regroupe les classes
+                responsables des différents formats d'affichage des voyages.</li>
+
+            <li><strong>Reservation :</strong> regroupe la gestion des
+                réservations et les stratégies de placement.</li>
+        </ul>
 
         <h3>6.3 Justification</h3>
 
-        <p class="placeholder">
-            [Justifier le regroupement des classes, les dépendances
-            entre les paquets et l'intégration des patrons de conception.]
+        <p>
+            Nous avons regrouper les classes selon leurs
+            responsabilités plutôt que de créer systématiquement un
+            paquet pour chaque patron de conception. Cette organisation
+            permet de conserver une architecture cohérente et facilite
+            la maintenance du système.
+        </p>
+
+        <p>
+            Les entités des trois modes de transport sont regroupées
+            dans le paquet Domaine afin d'éviter les dépendances
+            cycliques liées au patron Visiteur. Ce paquet contient
+            également les patrons Mémento et État, puisqu'ils concernent
+            directement l'état des entités métier.
+        </p>
+
+        <p>
+            Le patron Singleton est intégré au paquet Fabriques,
+            tandis que le patron Stratégie est intégré au paquet
+            Reservation. Le patron Observateur est réparti entre
+            les paquets Modele et Presentation afin de permettre
+            la mise à jour des vues sans que le modèle dépende
+            directement de celles-ci.
+        </p>
+
+        <p>
+            Les dépendances entre les paquets sont orientées de manière
+            à éviter les cycles. Le paquet Domaine ne dépend d'aucun
+            autre paquet, ce qui permet de maintenir les entités métier
+            indépendantes des contrôleurs et des interfaces utilisateur.
+        
         </p>
 
     </section>
