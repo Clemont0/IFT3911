@@ -73,6 +73,7 @@
         .placeholder {
             color: #777;
             font-style: italic;
+            text-align: justify;
         }
 
         .file, code {
@@ -101,6 +102,17 @@
             overflow-x: auto;
         }
     </style>
+
+    <script>
+    window.MathJax = {
+        tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+        }
+    };
+    </script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 </head>
 
@@ -156,7 +168,7 @@
                             hugo.bouchard.2@umontreal.ca
                         </a>
                     </td>
-                    <td>— heures</td>
+                    <td>5 heures</td>
                 </tr>
 
                 <tr>
@@ -1231,35 +1243,300 @@
         <h3>7.1 Comparaison avec le design du DM2</h3>
 
         <p class="placeholder">
-            [Présenter les améliorations apportées au design précédent.]
+            Les changements effectués dans ce devoir comparativement au dernier devoir sont l'introduction de divers patrons de conception
+            au design du logiciel. Nous allons donc étudier l'effet de chaque patron introduit sur la qualité du design. D'emblée, les principes <b>LSP</b>
+            et <b>ISP</b> sont présents le plus possible. Les interfaces sont le plus minimal possible pour s'assurer que les classes concrètes implémentent seulement
+            ce dont elles ont besoin. Lorsqu'une classe abstraite ou interface est utilisée, on s'assure que les méthodes l'utilisant se comportent correctement avec
+            leurs classes concrètes et que celles-ci puissent être utilisées partout où la classe abstraite/interface peut être utilisée.
+
+            <h4>7.1.1 Patron de fabriques</h4>
+            
+            Tout d'abord, le <b>DIP</b> s'applique ici étant donné que les classes concrètes (ex: FabriqueNaval, Gare, Vol) dépendent
+            de classes abstraites ou d'interfaces (ex: FabriqueVoyage, EntiteExploitation). Ainsi, il est possible de modifier
+            les classes concrètes sans devoir modifier les classes utilisées par le client, c'est-à-dire les interfaces ou classes abstraites. Ensuite,
+            le <b>OCP</b> s'applique aussi. Il serait possible d'étendre le design en ajoutant d'autres types de voyage en créant simplement de nouvelles classes
+            concrètes, et ce, sans avoir besoin de modifier les autres classes concrètes, les interfaces ou classes abstraites. Le design est donc ouvert
+            à l'extension, mais fermé à la modification. Finalement, le <b>SRP</b> s'applique aussi ici, car chaque classe a sa responsabilité propre. Les fabriques
+            ne font que créer un voyage et le contrôleur ne fait que utiliser ces voyages et les autres classes du domaine nécessaires à la création d'un voyage.
+            <br><br>
+            Le design présente donc une cohésion plus forte, car ce patron délègue la création aux fabriques et l'usage au contrôleur de sorte à ce que
+            chaque classe ne fait qu'une tâche. Le couplage, lui, diminue, car les classes concrètes dépendent maintenant de classes absraites ou d'interfaces au lieu
+            d'être toutes interconnectées entre elles.
+
+            <h4>7.1.2 Patron du singleton</h4>
+
+            Le <b>SRP</b> s'applique ici étant donné que les fabriques ont une seule tâche: celle de créer les voyages et de vérifier l'existence de la fabrique. 
+            Il y a donc une seule raison de changer ces classes, car une seule tâche est accomplie. 
+            <br><br>
+            La cohésion n'est pas affectée
+            étant donné que la tâche de vérifier l'existence d'une fabrique est logique dans le contexte de la fabrique. Cependant, le couplage pourrait
+            augmenter étant donné que ce patron fait en sorte que les fabriques soient accessibles globalement.
+
+            <h4>7.1.3 Patron de stratégie</h4>
+
+            D'abord, le <b>OCP</b> s'applique, car ce patron de conception permet facilement l'extension des stratégies de placement en ajoutant simplement
+            des classes concrètes de placement. Cela n'affecterait pas l'interface de stratégie et donc aucune modification nécessaire. Ce design est donc facilement
+            extensible, mais fermé à la modification. Le <b>DIP</b> s'applique aussi, car les classes concrètes de stratégies de placement dépendent d'une interface seulement. 
+            Il est donc simple de modifier les classes concrètes sans devoir changer les autres classes et donc les changements à faire sont minimaux. Enfin, le <b>SRP</b> s'applique ici, 
+            car chaque stratégie de placement représente une et une seule stratégie et ne fait rien d'autre que définir cette stratégie. C'est leur unique responsabilité. 
+            <br><br>
+            La cohésion du design augmente donc étant donné que, au lieu d'avoir une classe à faible cohésion qui contient des stratégies différentes, chacune d'entre elles est placée dans sa propre classe concrète ce qui procure 
+            à ces classes une forte cohésion. Le couplage diminue puisque ces stratégies dépendent maintenant d'une interface et seulement cette interface doit être connectée à d'autres entités, 
+            ce qui élimine beaucoup de dépendances entre classes concrètes.
+
+            <h4>7.1.4 Patron de l'observateur</h4>
+
+            Ici, <b>OCP</b> s'applique étant donné qu'il est possible d'ajouter des nouveaux observateurs concrets (des vues) sans jamais devoir modifier le sujet (le système de réservation).
+            Ce design est fermé à la modification, car les interfaces n'ont pas besoin de changer lorsqu'on étend le design, mais il est ouvert à l'extension. Le <b>DIP</b>
+            s'applique encore, car ce patron utilise des interfaces Sujet et Observateur comme base pour les classes concrètes, alors il s'appuie sur des interfaces. Finalement,
+            le <b>SRP</b> est encore applicable, car le sujet est simplement responsable de notifier et gérer ses observateurs alors que ceux-ci sont simplement
+            responsables de réagir à ces notifications. Les classes ont une responsabilité unique et précise. 
+            <br><br>
+            Ce patron augmente la cohésion du design étant donné qu'il permet la délégation des tâches entre le sujet et les observateurs de manière à ce que
+            les classes n'aient qu'un rôle et n'aient qu'à faire les tâches connexes. Le couplage, lui, diminue puisque l'usage de ce patron évite de rélier chaque
+            observateur concret au sujet concret en utilisant des interfaces et en ne reliant que ces interfaces entre elles. Le nombre de dépendances entre entités diminue donc grandement.
+
+            <h4>7.1.5 Patron de commandes</h4>
+
+            Le but premier de ce patron est d'appliquer <b>SRP</b>. En effet, ce patron assure que chaque commande possible dans le système soit sa propre classe
+            et ait une unique responsabilité: celle d'exécuter l'action de la commande auprès du receveur (ici, le système de réservation). De plus, ce patron délègue aussi la responsabilité d'invoquer les commandes à
+            l'invocateur (ici, le contrôleur). De cette manière, chaque classe a une seule responsabilité. Soit invoquer une commande, soit de contenir l'action à exécuter, soit
+            d'exécuter l'action elle-même. Évidemment, le <b>OCP</b> s'applique aussi étant donné qu'il est facile d'ajouter des commandes sans devoir modifier l'invocateur ou 
+            l'interface de commandes. On peut étendre le design sans devoir modifier les entités existantes. Le <b>DIP</b> s'applique donc encore puisque ce patron se base sur l'interface
+            de commande plutôt que les commandes concrètes. L'invocateur est seulement relié à l'interface.
+            <br><br>
+            La cohésion du design augmente avec ce patron de conception, car, maintenant, chaque commande est dans sa propre classe et est responsable
+            d'exécuter la commande et rien de plus. Chaque commande ne fait qu'une tâche, donc la cohésion est forte. Le couplage diminue, car l'usage de l'interface
+            de commande permet à l'invocateur d'être seulement dépendant de l'interface et non de toutes les commandes concrètes.
+
+            <h4>7.1.6 Patron du visiteur</h4>
+
+            Le <b>OCP</b> s'applique dans ce patron de conception, car il est possible d'ajouter de nouvelles classes de visiteur sans modifier le reste du design, il suffit
+            d'implémenter les méthodes de visite des élements concrets (Vol, Trajet et Itinéraire). Le design est donc facilement extensible à d'autres types de visiteur, mais ajouter de nouveaux
+            élements concrets est différents, car il faudrait modifier chaque visiteur concret. Ce principe s'applique donc, mais pas à 100%. Le <b>DIP</b> s'applique aussi
+            étant donné que tous les visiteurs concrets se basent sur une interface (VisiteurVoyage) et tous les éléments concrets se basent sur une classe absraite (Voyage). 
+            Les classes concrètes interagissent donc très peu avec d'autres entités. On peut aussi dire que le <b>SRP</b> est applicable puisque les classes ont une responsabilité unique.
+            Les visiteurs ne s'occupent que de visiter des éléments concrets et ceux-ci ne s'occupent que de les accepter. La délégation des tâches est réalisée. 
+            <br><br>
+            La cohésion augmente, car les classes réalisent seulement les tâches qu'elles doivent accomplir et ne font pas d'autres tâches. Cependant,
+            le couplage ne diminue pas, car chaque visiteur dépend tout de même de chaque élément concret indirectement en devant définir une méthode différente pour chacun.
+
+            <h4>7.1.7 Patron d'état</h4>
+
+            Ce patron de conception applique le <b>SRP</b>, car chaque classe concrète (les états) s'occupe de son propre comportement et possède une unique responsabilité tandis
+            que la classe Reservation ne s'occupe que d'utiliser cet état. Évidemment, <b>OCP</b> est applicable ici puisqu'il suffit de créer d'autres classes d'états pour étendre
+            le design. Il n'est pas nécessaire de modifier d'autres classes et il suffit d'étendre l'interface déjà utilisée. D'ailleurs, comme le patron utilise une interface pour être utilisée
+            dans Reservation, alors le design applique <b>DIP</b>. Tous les états découlent de la même interface utilisée par Reservation.
+            <br><br>
+            Il est donc évident que la cohésion augmente avec ce patron puisque Reservation n'est plus responsable de gérer le comportement des états, mais seulement
+            de les utiliser; cette tâche est déléguée aux états eux-mêmes. Chaque classe réalise sa tâche, sans plus. Le couplage diminue étant donné que Reservation
+            peut maintenant seulement dépendre de l'interface EtatReservation au lieu de dépendre de chaque état individuellement. Une seule dépendance est donc nécessaire.
+            
+            <h4>7.1.8 Patron memento</h4>
+
+            Ce patron de conception applique le <b>SRP</b> étant donné que Lieu est responsable seulement d'une tâche: créer memento de son état actuel lors
+            d'une modification. De cette manière, le système de réservation a seulement son rôle de déléguer et la commande a son rôle de contenir l'action à exécuter ainsi que le memento
+            pour pouvoir restaurer son état précédent, si nécessaire. Le principe est donc respecté.
+            <br><br>
+            La cohésion augmente avec ce patron, car les tâches sont bien déléguées et les classes ne sont pas responsables de tâches qu'elles ne devraient pas accomplir.
+            Cependant, le couplage n'est pas affecté. 
+
+
         </p>
 
-        <h3>7.2 Couplage et cohésion</h3>
+        <h3>7.2 Stabilité et abstraction</h3>
 
         <p class="placeholder">
-            [Analyser les effets des patrons sur le couplage
-            et la cohésion des classes et des paquets.]
-        </p>
+            
+            <p>
+            Pour chaque paquet, l'instabilité est calculée à l'aide de :
+            </p>
 
-        <h3>7.3 Principes de conception</h3>
+            <p>
+                <strong>\[ I = \frac{C_e}{C_a + C_e} \]</strong>
+            </p>
 
-        <p class="placeholder">
-            [Analyser les principes de conception pertinents
-            et leur application dans le nouveau design.]
-        </p>
+            <p>
+                où :
+            </p>
 
-        <h3>7.4 Stabilité et abstraction</h3>
+            <ul>
+                <li>
+                    <strong>\( C_e \)</strong> représente le nombre de dépendances
+                    sortantes;
+                </li>
 
-        <p class="placeholder">
-            [Analyser la stabilité et l'abstraction des paquets,
-            si ces mesures sont retenues.]
-        </p>
+                <li>
+                    <strong>\( C_a \)</strong> représente le nombre de dépendances
+                    entrantes.
+                </li>
+            </ul>
 
-        <h3>7.5 Réutilisabilité et évolutivité</h3>
+            <p>
+                Le niveau d'abstraction est calculé avec :
+            </p>
 
-        <p class="placeholder">
-            [Présenter les extensions facilitées par les patrons
-            ainsi que les limites du nouveau design.]
+            <p>
+                <strong>\[ A = \frac{N_a}{N_c}\]</strong>
+            </p>
+
+            <p>
+                où :
+            </p>
+
+            <ul>
+                <li>
+                    <strong>\(N_a\)</strong> représente le nombre de classes
+                    abstraites;
+                </li>
+
+                <li>
+                    <strong>\(N_c\)</strong> représente le nombre total de classes
+                    du paquet.
+                </li>
+            </ul>
+
+            <p>
+                La distance par rapport à la Main Sequence est calculée avec :
+            </p>
+
+            <p>
+                <strong>\[ D = |A+I-1| \]</strong>
+            </p>
+
+            <h4>7.2.1 Calcul de l'instabilité et abstraction</h4>
+
+            <table>
+
+                <tr>
+                    <th>Paquet</th>
+                    <th>\(C_a\)</th>
+                    <th>\(C_e\)</th>
+                    <th>\(I\)</th>
+                    <th>\(N_a\)</th>
+                    <th>\(N_c\)</th>
+                    <th>\(A\)</th>
+                    <th>\(D\)</th>
+                </tr>
+
+                <tr>
+                    <td>Presentation</td>
+                    <td class="placeholder">0</td>
+                    <td class="placeholder">3</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">0</td>
+                    <td class="placeholder">3</td>
+                    <td class="placeholder">0</td>
+                    <td class="placeholder">0</td>
+                </tr>
+
+                <tr>
+                    <td>Fabriques</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">0.50</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">4</td>
+                    <td class="placeholder">0.25</td>
+                    <td class="placeholder">0.25</td>
+                </tr>
+
+                <tr>
+                    <td>Application</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">6</td>
+                    <td class="placeholder">0.86</td>
+                    <td class="placeholder">0</td>
+                    <td class="placeholder">4</td>
+                    <td class="placeholder">0</td>
+                    <td class="placeholder">0.14</td>
+                </tr>
+
+                <tr>
+                    <td>Reservation</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">2</td>
+                    <td class="placeholder">0.67</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">5</td>
+                    <td class="placeholder">0.20</td>
+                    <td class="placeholder">0.13</td>
+                </tr>
+
+                <tr>
+                    <td>Commandes</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">2</td>
+                    <td class="placeholder">0.67</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">13</td>
+                    <td class="placeholder">0.077</td>
+                    <td class="placeholder">0.25</td>
+                </tr>
+
+                <tr>
+                    <td>Domaine</td>
+                    <td class="placeholder">7</td>
+                    <td class="placeholder">0</td>
+                    <td class="placeholder">0</td>
+                    <td class="placeholder">4</td>
+                    <td class="placeholder">42</td>
+                    <td class="placeholder">0.095</td>
+                    <td class="placeholder">0.91</td>
+                </tr>
+
+                <tr>
+                    <td>Visiteurs</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">0.50</td>
+                    <td class="placeholder">0</td>
+                    <td class="placeholder">2</td>
+                    <td class="placeholder">0</td>
+                    <td class="placeholder">0.50</td>
+                </tr>
+                
+                <tr>
+                    <td>Modele</td>
+                    <td class="placeholder">4</td>
+                    <td class="placeholder">1</td>
+                    <td class="placeholder">0.20</td>
+                    <td class="placeholder">2</td>
+                    <td class="placeholder">3</td>
+                    <td class="placeholder">0.67</td>
+                    <td class="placeholder">0.13</td>
+                </tr>
+
+            </table>
+
+            <h4>7.2.2 Graphe IA</h4>
+
+            <figure>
+
+            <img
+                src="./Design/graphe_IA.svg"
+                alt="Graphe Instabilité-Abstraction"
+            >
+
+            <figcaption>
+                Figure 15 — Graphe Instabilité-Abstraction des paquets
+            </figcaption>
+
+            </figure>
+
+            <p>
+                Le graphe IA montre que la majorité des paquets sont près de la séquence principale, ce qui démontre que la majorité des paquets
+                présentent une bonne balance entre stabilité et abstraction. Cependant, les paquets Visiteurs et Domaine s'en éloignent plus. 
+                Le paquet Domaine contient essentiellement les entités métier, alors il est normal que ce soit un paquet peu abstrait, car ce sont principalement des
+                classes de bas niveau, concrètes. Il est aussi très stable, car il ne dépend d'aucun autre paquet, ce qui est attendu pour un paquet
+                contenant des classes de bas niveau servant à construire le reste de l'application. Pour le paquet Visiteurs, c'est un paquet complètement
+                concret, ce sont les visiteurs du système, mais il est plutôt stable étant donné qu'il présente une balance parfaite entre dépendances entrantes et sortantes.
+                Ce graphe montre donc un design plutôt bon qui est peut-être trop peu abstrait, ce qui explique pourquoi la majorité des paquets a une instabilité \(\ge 0.50\).
+                Les paquets sont tout de même plutôt bien balancés et représentent un design adéquat.
+                
+                
+            </p>
+
         </p>
 
     </section>
